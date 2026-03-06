@@ -1,0 +1,70 @@
+# Trader Bot TS config
+
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+  - SOL/USDT
+  - BNB/USDT
+  - AVAX/USDT
+  - ADA/USDT
+  - DOGE/USDT
+  - LINK/USDT
+
+timeframe: "1h"
+htf: "4h"
+scan_interval: 60
+
+# Risk management
+max_positions: 5
+risk_per_trade_usd: 15
+max_correlated: 2
+max_daily_loss: 0.05
+circuit_breaker: 3
+
+# Strategy params
+adx_period: 14
+adx_trend_threshold: 25
+adx_range_threshold: 20
+bb_period: 20
+bb_std: 2.0
+
+# Stop-loss and take-profit (ATR-based)
+atr_sl_mult: 2.0
+atr_tp_mult: 4.0
+
+# Trailing stop phases
+trail_phase1_r: 1.0
+trail_phase2_r: 2.0
+trail_phase3_atr: 0.75
+
+# Signal thresholds
+buy_score: 0.35
+sell_score: -0.30
+
+# Spread & volume filters
+max_spread_pct: 0.3
+min_volume_ratio: 0.30
+
+# Notifications
+discord_webhook: ""
+
+# Execution
+use_limit_orders: false
+limit_order_offset_pct: 0.05
+reconcile_interval: 3600
+retry_max: 3
+retry_base_delay: 2
+
+# Backtest
+backtest_months: 6
+backtest_initial_capital: 1000
+
+# Polymarket (uncomment to enable)
+# polymarket:
+#   budget: 500
+#   max_per_market: 100
+#   max_open_positions: 5
+#   min_liquidity: 1000
+#   min_volume: 500
+#   strategies:
+#     - event-driven
